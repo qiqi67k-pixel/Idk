@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "donuttracker",
+  "version": "${version}",
+  "name": "Donut Tracker",
+  "description": "Custom movable HUD text, a profit/loss tracker for DonutSMP and a session history.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.donuttracker.DonutTrackerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
