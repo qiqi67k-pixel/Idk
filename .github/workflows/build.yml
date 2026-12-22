@@ -1,0 +1,29 @@
+name: Build mod jar
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
+      - name: Find newest Yarn mappings for 1.21.11
+        run: |
+          YARN=$(curl -s https://maven.fabricmc.net/net/fabricmc/yarn/maven-metadata.xml | grep -o '<version>1\.21\.11+build\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          echo "Using Yarn: $YARN"
+          echo "YARN=$YARN" >> "$GITHUB_ENV"
+      - name: Build
+        run: gradle build -Pyarn_mappings="$YARN"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: donut-tracker-jar
+          path: build/libs/donut-tracker-1.0.0.jar
